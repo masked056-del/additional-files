@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جميع موديلات دودج — All Dodge Models (Classic Focus)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.78)), url('https://images.pexels.com/photos/1592384/pexels-photo-1592384.jpeg?auto=compress&cs=tinysrgb&w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.95);
+        }
+        .model-row {
+            transition: all 0.18s ease;
+        }
+        .model-row:hover {
+            background: rgba(239, 68, 68, 0.12);
+            padding-right: 1.25rem;
+        }
+        .model-row:hover .model-icon {
+            color: #f87171;
+        }
+        .model-row:hover .model-name {
+            color: #fca5a5;
+        }
+        .section-search {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            color: #e2e8f0;
+            transition: border-color 0.2s;
+        }
+        .section-search:focus {
+            outline: none;
+            border-color: #ef4444;
+        }
+        .section-search::placeholder {
+            color: #64748b;
+        }
+        .category-card {
+            transition: border-color 0.3s;
+        }
+        .category-card.dodge-red {
+            border-color: rgba(239, 68, 68, 0.35);
+        }
+        .category-card.classic-section {
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+        .category-card.suv-section {
+            border-color: rgba(234, 179, 8, 0.3);
+        }
+    </style>
+</head>
+<body class="text-white font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- Main Body Section -->
+    <main class="flex-grow py-12 px-6">
+        <div class="max-w-5xl mx-auto">
+
+            <!-- Title -->
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-slate-900/80 border-2 border-red-600 shadow-2xl mb-4">
+                    <span class="text-2xl font-bold text-red-500">DODGE</span>
+                </div>
+                <h1 class="text-4xl font-extrabold tracking-wide text-red-400 drop-shadow-lg">جميع موديلات دودج</h1>
+                <p class="text-slate-300 mt-3 text-sm">أيقونات العضلات الأمريكية — تركيز خاص على السيارات الكلاسيكية العريقة، تشارجر، تشالنجر، فايبر، وإصدارات الأداء</p>
+            </div>
+
+            <!-- Global Search -->
+            <div class="mb-8">
+                <input id="globalSearch" type="text" placeholder="ابحث عن أي موديل دودج كلاسيكي أو حديث..." class="section-search w-full px-5 py-3 rounded-xl text-sm" />
+            </div>
+
+            <!-- Stats Counter -->
+            <div id="statsCounter" class="text-center text-slate-400 text-xs mb-8"></div>
+
+            <!-- Categories Container -->
+            <div id="categoriesContainer"></div>
+
+            <!-- Back to Home Link -->
+            <div class="text-center mt-12">
+                <a href="../facing/index.html" class="inline-flex items-center gap-2 text-slate-300 hover:text-red-500 transition-colors text-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    العودة إلى الصفحة الرئيسية
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modal Details Popup -->
+    <div id="carModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl relative">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-4 left-4 text-slate-400 hover:text-white bg-slate-800/80 hover:bg-red-600 p-2 rounded-full transition-colors z-10">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            
+            <!-- Car Image -->
+            <div class="h-64 w-full overflow-hidden relative bg-slate-950">
+                <img id="modalImage" src="" alt="Car Image" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6 space-y-4">
+                <div>
+                    <h3 id="modalTitle" class="text-2xl font-bold text-red-400"></h3>
+                    <p id="modalSub" class="text-xs text-slate-400 mt-1"></p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-800">
+                    <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                        <h4 class="text-red-500 font-semibold text-sm mb-1">الوصف الخارجي (Exterior)</h4>
+                        <p id="modalExterior" class="text-slate-300 text-xs leading-relaxed"></p>
+                    </div>
+                    <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                        <h4 class="text-red-500 font-semibold text-sm mb-1">الوصف الداخلي (Interior)</h4>
+                        <p id="modalInterior" class="text-slate-300 text-xs leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="bg-slate-950/90 backdrop-blur-md border-t border-slate-800 py-8 px-6 text-center text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>&copy; 2026 جميع الحقوق محفوظة - تم التصميم والتطوير بواسطة يوسف.</p>
+            <div class="flex gap-6">
+                <span>الهاتف: +20 123 456 7890</span>
+                <span>البريد: info@dodge-elite.com</span>
+                <span>العنوان: القاهرة، مصر</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    const ICONS = {
+        classic: '<svg class="model-icon h-5 w-5 text-purple-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 14l1-4 2-2h12l2 2 1 4v3a1 1 0 01-1 1h-1v-2H5v2H4a1 1 0 01-1-1v-3z M6 16a1.5 1.5 0 100-3 1.5 1.5 0 000 3m12 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3" /></svg>',
+        muscle: '<svg class="model-icon h-5 w-5 text-red-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h2l2-5h10l2 5h2M5 12a2 2 0 100 4 2 2 0 000-4m14 0a2 2 0 100 4 2 2 0 000-4M7 16h10" /></svg>',
+        suv: '<svg class="model-icon h-5 w-5 text-yellow-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l2-6 2-2h10l2 2 2 6M5 17h14v2a1 1 0 01-1 1h-2v-1H8v1H6a1 1 0 01-1-1v-2z" /></svg>',
+        car: '<svg class="model-icon h-5 w-5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 11l1.5-4.5h11L19 11M4 11h16a1 1 0 011 1v3a1 1 0 01-1 1h-1l-1-2H6l-1 2H4a1 1 0 01-1-1v-3a1 1 0 011-1z" /></svg>'
+    };
+
+    const CATEGORIES = [
+        {
+            title: "السيارات الكلاسيكية والعضلات الذهبية — Golden Era Muscle Cars",
+            icon: 'classic',
+            cardClass: 'classic-section',
+            models: [
+                { name: "Dodge Charger R/T (1st Gen)", code: "B-Body", years: "1966–1967", img: "https://images.pexels.com/photos/1592384/pexels-photo-1592384.jpeg?auto=compress&cs=tinysrgb&w=800", ext: "تصميم فاستباك هجومي فريد مع مصابيح أمامية مخفية بالكامل.", int: "عدادات دائرية كلاسيكية ومقاعد منفصلة بفرش الجلود الفاخرة." },
+                { name: "Dodge Charger R/T (2nd Gen - The Legend)", code: "1968–1970", years: "1968–1970" },
+                { name: "Dodge Charger Daytona (Aero Nascar)", code: "Daytona", years: "1969 · Wing Car" },
+                { name: "Dodge Challenger R/T (1st Gen)", code: "E-Body", years: "1970–1974" },
+                { name: "Dodge Challenger T/A (Trans Am)", code: "Trans Am", years: "1970" },
+                { name: "Dodge Coronet Super Bee", code: "Super Bee", years: "1968–1970" },
+                { name: "Dodge Dart Swinger / GTS", code: "Dart A-Body", years: "1967–1976" },
+                { name: "Dodge Polara & Monaco", code: "C-Body", years: "1960–1973" },
+                { name: "Dodge Custom Royal Lancer", code: "Full Size", years: "1955–1959" },
+                { name: "Dodge Coronet 440 / 500", code: "Coronet", years: "1965–1970" },
+                { name: "Dodge D-Series Pickup (Classic Truck)", code: "D100/D200", years: "1961–1980" },
+                { name: "Dodge Power Wagon (Legendary 4x4)", code: "Power Wagon", years: "1945–1980" },
+            ]
+        },
+        {
+            title: "عصر القوة الحديثة — Modern Muscle & Performance",
+            icon: 'muscle',
+            cardClass: 'dodge-red',
+            models: [
+                { name: "Dodge Charger SRT Hellcat", code: "LD Hellcat", years: "2015–2023" },
+                { name: "Dodge Charger SRT Hellcat Redeye", code: "Redeye", years: "2021–2023" },
+                { name: "Dodge Charger Widebody", code: "Widebody", years: "2020–2023" },
+                { name: "Dodge Challenger SRT Hellcat", code: "LC/LA", years: "2015–2023" },
+                { name: "Dodge Challenger SRT Demon", code: "Demon 840HP", years: "2018" },
+                { name: "Dodge Challenger SRT Super Stock", code: "Super Stock", years: "2020–2023" },
+                { name: "Dodge Challenger SRT Demon 170", code: "Demon 170", years: "2023 · 1025HP" },
+                { name: "Dodge Charger Daytona SRT (Electric Concept/Production)", code: "EV Muscle", years: "2024–present" },
+            ]
+        },
+        {
+            title: "سيارات السباق والـ V10 الأسطورية — V10 & Supercars",
+            icon: 'muscle',
+            cardClass: '',
+            models: [
+                { name: "Dodge Viper RT/10 (1st Gen)", code: "SR I", years: "1992–1995" },
+                { name: "Dodge Viper GTS (Coupe)", code: "SR II", years: "1996–2002" },
+                { name: "Dodge Viper SRT-10 (3rd & 4th Gen)", code: "ZB I / ZB II", years: "2003–2010" },
+                { name: "SRT Viper GTS (5th Gen)", code: "VX", years: "2013–2017" },
+                { name: "Dodge Viper ACR (American Club Racer)", code: "ACR Track", years: "2008–2017" },
+                { name: "Dodge Tomahawk (V10 Motorcycle Concept)", code: "Tomahawk", years: "2003 · Concept" },
+            ]
+        },
+        {
+            title: "سيارات الدفع الرباعي والـ SUV العائلية — SUVs & Trucks",
+            icon: 'suv',
+            cardClass: 'suv-section',
+            models: [
+                { name: "Dodge Durango SRT Hellcat", code: "WD Durango", years: "2021–present" },
+                { name: "Dodge Durango R/T", code: "Durango V8", years: "2011–present" },
+                { name: "Dodge Journey (Crossover)", code: "JC", years: "2009–2020" },
+                { name: "Dodge Ram SRT-10 (V10 Truck)", code: "Ram SRT10", years: "2004–2006" },
+                { name: "Dodge Nitro", code: "KK", years: "2007–2011" },
+            ]
+        }
+    ];
+
+    const container = document.getElementById('categoriesContainer');
+    const searchInput = document.getElementById('globalSearch');
+    const statsCounter = document.getElementById('statsCounter');
+
+    function renderCategories(filter = '') {
+        container.innerHTML = '';
+        let totalShown = 0;
+
+        CATEGORIES.forEach((cat) => {
+            const filtered = filter
+                ? cat.models.filter(m =>
+                    m.name.toLowerCase().includes(filter.toLowerCase()) ||
+                    m.code.toLowerCase().includes(filter.toLowerCase()) ||
+                    m.years.toLowerCase().includes(filter.toLowerCase())
+                )
+                : cat.models;
+
+            if (filtered.length === 0) return;
+
+            totalShown += filtered.length;
+
+            const section = document.createElement('div');
+            section.className = 'mb-8';
+
+            const header = document.createElement('h2');
+            header.className = 'text-lg font-bold text-red-400 mb-3 border-r-4 border-red-600 pr-3';
+            header.textContent = cat.title + ` (${filtered.length})`;
+            section.appendChild(header);
+
+            const card = document.createElement('div');
+            card.className = `category-card bg-slate-900/70 backdrop-blur-md border border-slate-800 rounded-xl overflow-hidden shadow-2xl ${cat.cardClass}`;
+
+            filtered.forEach((model, mIdx) => {
+                const row = document.createElement('div');
+                row.className = 'model-row flex items-center gap-3 px-4 py-2.5 cursor-pointer';
+                if (mIdx < filtered.length - 1) {
+                    row.classList.add('border-b', 'border-slate-800/60');
+                }
+                row.innerHTML = `
+                    ${ICONS[cat.icon]}
+                    <span class="model-name text-sm text-slate-200 flex-1">${model.name}</span>
+                    <span class="text-xs text-slate-500 shrink-0">${model.code}</span>
+                    <span class="text-xs text-slate-600 shrink-0 hidden sm:inline">· ${model.years}</span>
+                `;
+
+                row.addEventListener('click', () => {
+                    openModal(model);
+                });
+
+                card.appendChild(row);
+            });
+
+            section.appendChild(card);
+            container.appendChild(section);
+        });
+
+        statsCounter.textContent = `إجمالي الموديلات المعروضة: ${totalShown} موديل`;
+    }
+
+    function openModal(model) {
+        document.getElementById('modalTitle').textContent = model.name;
+        document.getElementById('modalSub').textContent = `الفئة / الكود: ${model.code} | سنوات الإنتاج: ${model.years}`;
+        document.getElementById('modalImage').src = model.img || 'https://images.pexels.com/photos/1592384/pexels-photo-1592384.jpeg?auto=compress&cs=tinysrgb&w=800';
+        document.getElementById('modalExterior').textContent = model.ext || 'تصميم هجومي عريض يعكس شخصية سيارات العضلات الأمريكية القوية بصوت محرك V8 الجبار.';
+        document.getElementById('modalInterior').textContent = model.int || 'مقصورة قيادة تركز على الأداء الرياضي الخام مع تقنيات تحكم مخصصة للحلبات والطرقات.';
+        
+        document.getElementById('carModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+        document.getElementById('carModal').classList.add('hidden');
+    }
+
+    document.getElementById('carModal').addEventListener('click', (e) => {
+        if (e.target.id === 'carModal') {
+            closeModal();
+        }
+    });
+
+    renderCategories();
+
+    searchInput.addEventListener('input', (e) => {
+        renderCategories(e.target.value);
+    });
+    </script>
+
+</body>
+</html>
